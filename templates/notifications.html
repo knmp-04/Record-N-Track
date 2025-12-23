@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0e1dd;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #354f52;
+        }
+
+        .notification {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            transition: background 0.3s;
+        }
+
+        .notification.unread {
+            background-color: #cad2c5;
+        }
+
+        .notification:last-child {
+            border-bottom: none;
+        }
+
+        .mark-read {
+            display: inline-block;
+            background-color: #52796f;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .mark-read:hover {
+            background-color: #354f52;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Notifications</h2>
+        {% for notification in notifications %}
+        <div class="notification {% if not notification.is_read %}unread{% endif %}">
+            {% if notification.is_global %}
+                <strong>[Admin Announcement]</strong>
+            {% endif %}
+            <p>{{ notification.message }}</p>
+            <small>{{ notification.created_at }}</small> |
+            <a href="{% url 'login:mark_notification_read' notification.id %}" class="mark-read">Mark as Read</a>
+        </div>
+    {% empty %}
+        <p>No notifications available.</p>
+    {% endfor %}
+    </div>
+</body>
+</html>

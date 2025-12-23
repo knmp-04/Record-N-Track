@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Expenses</title>
+    <style>
+        /* Root Colors */
+        :root {
+            --dark-navy: #0d1b2a;
+            --deep-navy: #1b263b;
+            --medium-navy: #415a77;
+            --blue-gray: #778da9;
+            --light-gray: #e0e1dd;
+            --soft-green: #cad2c5;
+            --medium-green: #84a98c;
+            --sage-green: #52796f;
+            --dark-green-gray: #354f52;
+            --deep-green: #2f3e46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--deep-green);
+            padding: 20px;
+        }
+
+        .filter-container {
+            background-color: var(--soft-green);
+            max-width: 500px;
+            margin: auto;
+            
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid var(--blue-gray);
+            border-radius: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .apply-btn {
+            background-color: var(--medium-green);
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background-color: var(--sage-green);
+        }
+
+        .reset-btn {
+            background-color: var(--deep-green);
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--dark-green-gray);
+        }
+
+        .show-all-btn {
+            background-color: var(--dark-navy);
+            color: white;
+        }
+
+        .show-all-btn:hover {
+            background-color: var(--deep-navy);
+        }
+    </style>
+</head>
+<body>
+    <div class="filter-container">
+    <form method="GET" action="{% url 'modules:goals' %}">
+    <label for="set_date">Set Date:</label>
+    <input type="date" id="set_date" name="set_date">
+
+    <label for="target_date">Target Date:</label>
+    <input type="date" id="target_date" name="target_date">
+
+    <label for="priority">Priority:</label>
+    <select id="priority" name="priority">
+        <option value="">All Priorities</option>
+        {% for pri in priorities %}
+        <option value="{{ pri }}">{{ pri }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="min_amount">Min Amount Needed (Rs.):</label>
+    <input type="number" id="min_amount" name="min_amount" placeholder="0" step="0.01">
+
+    <label for="max_amount">Max Amount Needed (Rs.):</label>
+    <input type="number" id="max_amount" name="max_amount" placeholder="10000" step="0.01">
+
+    <label for="min_savings">Min Current Savings (Rs.):</label>
+    <input type="number" id="min_savings" name="min_savings" placeholder="0" step="0.01">
+
+    <label for="max_savings">Max Current Savings (Rs.):</label>
+    <input type="number" id="max_savings" name="max_savings" placeholder="10000" step="0.01">
+
+    <label for="min_balance">Min Remaining Balance (Rs.):</label>
+    <input type="number" id="min_balance" name="min_balance" placeholder="0" step="0.01">
+
+    <label for="max_balance">Max Remaining Balance (Rs.):</label>
+    <input type="number" id="max_balance" name="max_balance" placeholder="10000" step="0.01">
+    <div class="btn-group">
+        <button type="submit" class="apply-btn">Apply Filters</button>
+    </div>
+    </a>
+</form>
+   
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Income</title>
+    <style>
+        /* Root Colors */
+        :root {
+            --dark-navy: #0d1b2a;
+            --deep-navy: #1b263b;
+            --medium-navy: #415a77;
+            --blue-gray: #778da9;
+            --light-gray: #e0e1dd;
+            --soft-green: #cad2c5;
+            --medium-green: #84a98c;
+            --sage-green: #52796f;
+            --dark-green-gray: #354f52;
+            --deep-green: #2f3e46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--deep-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 180vh;
+        }
+
+        .form-container {
+            background-color: var(--soft-green);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            width: 600px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-navy);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--deep-green);
+        }
+
+        .form-group input, select,textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--medium-green);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .form-buttons button {
+            background-color: var(--medium-green);
+            color: var(--light-gray);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .form-buttons button:hover {
+            background-color: var(--sage-green);
+            transform: scale(1.05);
+        }
+
+        .form-buttons button.cancel {
+            background-color: var(--deep-green);
+        }
+
+        .form-buttons button.cancel:hover {
+            background-color: var(--dark-green-gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add New Insurance</h2>
+       
+        <form action="{% url 'modules:addinsurance' %}" method="POST">
+            {% csrf_token %}
+
+            <!-- Policy Name Field -->
+            <div class="form-group">
+                <label for="policy_name" >Policy Name:</label>
+                <input type="text" id="policy_name" name="policy_name" placeholder="Enter policy name" required>
+            </div>
+
+            <!-- Policy Type Field -->
+            <div class="form-group">
+                <label for="policy_type" >Policy Type:</label>
+                <input type="text"  id="policy_type" name="policy_type" placeholder="Enter policy type" required>
+            </div>
+
+            <!-- Provider Field -->
+            <div class="form-group">
+                <label for="provider" class="form-label">Provider:</label>
+                <input type="text" class="form-control" id="provider" name="provider" placeholder="Enter provider name" required>
+            </div>
+
+            <!-- Policy Number Field -->
+            <div class="form-group">
+                <label for="policy_no" class="form-label">Policy Number:</label>
+                <input type="text" class="form-control" id="policy_no" name="policy_no" placeholder="Enter policy number" required>
+            </div>
+
+            <!-- Start Date Field -->
+            <div class="form-group">
+                <label for="start_date" class="form-label">Start Date:</label>
+                <input type="date" class="form-control" id="start_date" name="start_date" required>
+            </div>
+
+            <!-- End Date Field -->
+            <div class="form-group">
+                <label for="end_date" class="form-label">End Date:</label>
+                <input type="date" class="form-control" id="end_date" name="end_date">
+            </div>
+
+            <!-- Premium Amount Field -->
+            <div class="form-group">
+                <label for="premium_amount" class="form-label">Premium Amount:</label>
+                <input type="number" class="form-control" id="premium_amount" name="premium_amount" placeholder="Enter premium amount" step="0.01" required>
+            </div>
+
+            <!-- Payment Frequency Field -->
+            <div class="form-group">
+                <label for="payment_frequency" class="form-label">Payment Frequency:</label>
+                <select class="form-select" id="payment_frequency" name="payment_frequency" required>
+                    <option value="Monthly">Monthly</option>
+                    <option value="Quarterly">Quarterly</option>
+                    <option value="Half_Yearly">Half Yearly</option>
+                    <option value="Yearly">Yearly</option>
+                </select>
+            </div>
+
+            <!-- Coverage Amount Field -->
+            <div class="form-group">
+                <label for="coverage_amount" class="form-label">Coverage Amount:</label>
+                <input type="number" class="form-control" id="coverage_amount" name="coverage_amount" placeholder="Enter coverage amount" step="0.01" required>
+            </div>
+       
+           <!-- Comment -->
+           <div class="form-group">
+            <label for="comment">Comment</label>
+            <textarea id="comment" name="comment" placeholder="Add any comments or notes"></textarea>
+        </div>
+
+            <!-- Buttons -->
+            <div class="form-buttons">
+                <button type="submit">Add</button>
+                <button type="button" class="cancel" onclick="cancelForm()">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function cancelForm() {
+            window.location.href = "{% url 'modules:insurance' %}"; // Redirect to the investment page
+        }
+    </script>
+ 
+
+</body>
+</html>

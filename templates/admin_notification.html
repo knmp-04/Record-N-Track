@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Notification</title>
+    <style>
+        /* Color Palette */
+        :root {
+            --primary: #414833;
+            --secondary: #a68a64;
+            --background: #c2c5aa;
+            --text: #333d29;
+            --button: #7f4f24;
+            --button-hover: #582f0e;
+            --success: #4CAF50;
+            --error: #E63946;
+        }
+
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: var(--text);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background: #ddd;
+            padding: 30px;
+            max-width: 500px;
+            margin: 50px auto;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 490px;
+            height: 120px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid #333;
+            outline: none;
+            font-size: 14px;
+            color: var(--text);
+            background: #f9f9f9;
+        }
+
+        .btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+        }
+
+        .checkbox-label {
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        .message-box {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            margin-right: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .success { background: var(--success); color: white; }
+        .error { background: var(--error); color: white; }
+        .back-arrow {
+            position: absolute;
+            top: 5px;
+            left: 20px;
+            font-size: 45px;
+            color: var(--deep-green);
+            text-decoration: none;
+            transition: color 0.3s, transform 0.2s;
+        }
+        
+        .back-arrow:hover {
+            color: var(--dark-green-gray);
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+  <!-- Back Arrow for Navigation -->
+  <a href="/admin_dashboard" class="back-arrow">&#8592;</a>
+<div class="container">
+    <h2>Send Notification</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message-box {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <form method="POST" action="{% url 'login:send_notification' %}">
+        {% csrf_token %}
+        <textarea name="message" placeholder="Enter notification message..."></textarea>
+        <br>
+        <input type="checkbox" name="is_global" id="is_global">
+        <label for="is_global" class="checkbox-label">Send to All Users</label>
+        <br><br>
+        <button type="submit" class="btn">Send Notification</button>
+    </form>
+</div>
+
+</body>
+</html>

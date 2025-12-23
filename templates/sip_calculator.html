@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Calculator</title>
+    <style>
+    /* Root Colors */
+    :root {
+        --dark-navy: #0d1b2a;
+        --deep-navy: #1b263b;
+        --medium-navy: #415a77;
+        --blue-gray: #778da9;
+        --light-gray: #e0e1dd;
+        --soft-green: #cad2c5;
+        --medium-green: #84a98c;
+        --sage-green: #52796f;
+        --dark-green-gray: #354f52;
+        --deep-green: #2f3e46;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--light-gray);
+        color: var(--deep-green);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    
+    .form-container {
+        background-color: var(--soft-green);
+        padding: 25px 35px;
+        border-radius: 12px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        width: 450px;
+    }
+    
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: var(--dark-navy);
+    }
+    
+    .form-group {
+        margin-bottom: 18px;
+    }
+    
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: var(--deep-green);
+    }
+    
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid var(--medium-green);
+        border-radius: 5px;
+        background-color: var(--light-gray);
+        color: var(--deep-green);
+        font-size: 16px;
+    }
+    
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+    
+    .form-buttons button {
+        background-color: var(--medium-green);
+        color: var(--light-gray);
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+    
+    .form-buttons button:hover {
+        background-color: var(--sage-green);
+        transform: scale(1.05);
+    }
+    
+    .form-buttons button.cancel {
+        background-color: var(--deep-green);
+    }
+    
+    .form-buttons button.cancel:hover {
+        background-color: var(--dark-green-gray);
+    }
+    
+    .result {
+        background-color: var(--medium-green);
+        color: var(--deep-navy);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+    }
+    
+    .result h3 {
+        color: var(--deep-navy);
+        margin-bottom: 10px;
+    }
+    
+    .result p {
+        color: var(--deep-navy);
+        margin: 5px 0;
+    }
+    .back-arrow {
+        position: absolute;
+        top: 5px;
+        left: 20px;
+        font-size: 45px;
+        color: var(--deep-green);
+        text-decoration: none;
+        transition: color 0.3s, transform 0.2s;
+    }
+    
+    .back-arrow:hover {
+        color: var(--dark-green-gray);
+        transform: translateX(-5px);
+    }
+    
+</style>    
+</head>
+<body>
+    <a href="/calculator" class="back-arrow">&#8592; </a>
+
+    <div class="form-container">
+        <h2>SIP Calculator</h2>
+    
+        <form id="sipForm">
+            <div class="form-group">
+                <label for="sipAmount">Monthly Investment (₹):</label>
+                <input type="number" id="sipAmount" name="sip_amount" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="annualRate">Expected Annual Return (%):</label>
+                <input type="number" id="annualRate" name="annual_rate" step="0.01" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="years">Investment Duration (Years):</label>
+                <input type="number" id="years" name="years" required>
+            </div>
+    
+            <div class="form-buttons">
+                <button type="submit">Calculate</button>
+                <button type="reset" class="cancel">Reset</button>
+            </div>
+        </form>
+    
+        <div class="result">
+            <h3>Future Value:</h3>
+            <p>Total Investment: ₹ <span id="totalInvestment">0.00</span></p>
+            <p>Total Returns: ₹ <span id="totalReturns">0.00</span></p>
+            <p>Total Gain: ₹ <span id="totalGain">0.00</span></p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('sipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const P = parseFloat(document.getElementById('sipAmount').value);
+            const r = parseFloat(document.getElementById('annualRate').value) / 100 / 12;
+            const n = parseInt(document.getElementById('years').value) * 12;
+    
+            if (isNaN(P) || isNaN(r) || isNaN(n) || P <= 0 || r <= 0 || n <= 0) {
+                alert("Please enter valid positive numbers.");
+                return;
+            }
+    
+            const futureValue = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+            const totalInvestment = P * n;
+            const totalGain = futureValue - totalInvestment;
+    
+            document.getElementById('totalInvestment').textContent = totalInvestment.toFixed(2);
+            document.getElementById('totalReturns').textContent = futureValue.toFixed(2);
+            document.getElementById('totalGain').textContent = totalGain.toFixed(2);
+        });
+    </script>
+    
+    
+    
+</body>
+</html>

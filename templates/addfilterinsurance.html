@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Expenses</title>
+    <style>
+        /* Root Colors */
+        :root {
+            --dark-navy: #0d1b2a;
+            --deep-navy: #1b263b;
+            --medium-navy: #415a77;
+            --blue-gray: #778da9;
+            --light-gray: #e0e1dd;
+            --soft-green: #cad2c5;
+            --medium-green: #84a98c;
+            --sage-green: #52796f;
+            --dark-green-gray: #354f52;
+            --deep-green: #2f3e46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--deep-green);
+            padding: 20px;
+        }
+
+        .filter-container {
+            background-color: var(--soft-green);
+            max-width: 500px;
+            margin: auto;
+            
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid var(--blue-gray);
+            border-radius: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .apply-btn {
+            background-color: var(--medium-green);
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background-color: var(--sage-green);
+        }
+
+        .reset-btn {
+            background-color: var(--deep-green);
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--dark-green-gray);
+        }
+
+        .show-all-btn {
+            background-color: var(--dark-navy);
+            color: white;
+        }
+
+        .show-all-btn:hover {
+            background-color: var(--deep-navy);
+        }
+    </style>
+</head>
+<body>
+    <div class="filter-container">
+    <form method="GET" action="{% url 'modules:insurance' %}">
+        <label for="policy_type">Policy Type:</label>
+    <select id="policy_type" name="policy_type">
+        <option value="">All Policy Types</option>
+        {% for type in policy_types %}
+        <option value="{{ type }}">{{ type }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="provider">Provider:</label>
+    <select id="provider" name="provider">
+        <option value="">All Providers</option>
+        {% for prov in providers %}
+        <option value="{{ prov }}">{{ prov }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="start_date">Start Date From:</label>
+    <input type="date" id="start_date" name="start_date">
+
+    <label for="end_date">End Date To:</label>
+    <input type="date" id="end_date" name="end_date">
+
+    <label for="min_premium">Min Premium (Rs.):</label>
+    <input type="number" id="min_premium" name="min_premium" placeholder="0" step="0.01">
+
+    <label for="max_premium">Max Premium (Rs.):</label>
+    <input type="number" id="max_premium" name="max_premium" placeholder="10000" step="0.01">
+
+    <label for="payment_frequency">Payment Frequency:</label>
+    <select id="payment_frequency" name="payment_frequency">
+        <option value="">All Frequencies</option>
+        {% for freq in payment_frequencies %}
+        <option value="{{ freq }}">{{ freq }}</option>
+        {% endfor %}
+    </select>
+
+    <div class="btn-group">
+        <button type="submit" class="apply-btn">Apply Filters</button>      
+    </div>
+    </form>
+    
+</body>
+</html>
+ 

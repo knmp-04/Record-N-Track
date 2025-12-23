@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Manager</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1b2a; /* Primary background color */
+            color: #e0e1dd; /* Light text color */
+            background-image: url('images/appealing-illustration-of-investment-c8ftkktcfsh3l6iv.jpg');
+            background-size: cover;
+            background-attachment: fixed; /* Keeps the background image fixed while scrolling */
+            background-position: center;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background-color: rgba(13, 27, 42, 0.95); /* Semi-transparent solid background */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e0e1dd;
+            text-transform: uppercase;
+        }
+
+        .navbar .logo span {
+            color: #778da9; /* Highlight color */
+        }
+
+        .navbar .menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar .menu li {
+            margin: 0 15px;
+        }
+
+        .navbar .menu li a {
+            text-decoration: none;
+            color: #e0e1dd;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .navbar .menu li a:hover {
+            color: #778da9; /* Highlight color for hover */
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(13, 27, 42, 0.8); /* Overlay for contrast */
+        }
+
+        .overlay {
+            text-align: center;
+            color: #e0e1dd;
+        }
+
+        .logo {
+            font-size: 36px;
+            color: #e0e1dd;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .logo span {
+            color: #778da9; /* Highlight color */
+        }
+
+        .tagline {
+            font-size: 44px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 10px 30px;
+            background-color: #415a77;
+            color: #e0e1dd;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1b263b;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            color: #e0e1dd;
+            text-decoration: none;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Scrollable Content */
+        .content {
+            height: 200vh; /* Temporary height to demonstrate scrolling */
+            background: linear-gradient(to bottom, rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.7));
+            padding: 20px;
+            text-align: center;
+        }
+        .about {
+            padding: 60px 30px;
+            background: linear-gradient(to bottom, rgba(13, 27, 42, 0.9), rgba(13, 27, 42, 0.7));
+            color: #c7c1c1;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+    </style>
+    {% load static %}
+</head>
+<body style="background-image: url('{% static 'images/appealing-illustration-of-investment-c8ftkktcfsh3l6iv.jpg' %}');">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            R<span>N</span>T
+        </div>
+        <ul class="menu">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="{% url 'login:login' %}">Log In</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="overlay">
+            <div class="logo">
+                <span>RECORD</span> N <span>TRACK</span>
+            </div>
+            <div class="tagline">Streamline Your Finances, Record Your Success.</div>
+            <br><br>
+            <a href="{% url 'login:signup' %}" class="btn">Get Started</a>
+        </div>
+        <a href="#next-section" class="scroll-down">⮟</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>Our Personal Finance Manager helps you track your income, expenses, investments, and more in a streamlined and efficient way.</p>
+        <p>Whether you're looking to manage accounts in multiple currencies, import Excel spreadsheets, or generate custom reports, our tool is tailored to your needs.</p>
+        <p>With powerful visualization tools and features like income vs. expense comparisons, you'll always stay on top of your financial health.</p>
+    </section>
+
+    <!-- Scrollable Content Section -->
+    <div class="content">
+        <h1></h1>
+        <p>
+          
+        </p>
+    </div>
+</body>
+</html>

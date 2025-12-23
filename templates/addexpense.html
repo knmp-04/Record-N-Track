@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Income</title>
+    <style>
+        /* Root Colors */
+        :root {
+            --dark-navy: #0d1b2a;
+            --deep-navy: #1b263b;
+            --medium-navy: #415a77;
+            --blue-gray: #778da9;
+            --light-gray: #e0e1dd;
+            --soft-green: #cad2c5;
+            --medium-green: #84a98c;
+            --sage-green: #52796f;
+            --dark-green-gray: #354f52;
+            --deep-green: #2f3e46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--deep-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background-color: var(--soft-green);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            width: 400px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-navy);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--deep-green);
+        }
+
+        .form-group input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--medium-green);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .form-buttons button {
+            background-color: var(--medium-green);
+            color: var(--light-gray);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .form-buttons button:hover {
+            background-color: var(--sage-green);
+            transform: scale(1.05);
+        }
+
+        .form-buttons button.cancel {
+            background-color: var(--deep-green);
+        }
+
+        .form-buttons button.cancel:hover {
+            background-color: var(--dark-green-gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add New Expense</h2>
+        <form action="{% url 'modules:addexpense' %}" method="POST">
+            {% csrf_token %}
+            <!-- Date Field -->
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <!-- Category Field -->
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" name="category" placeholder="Enter expense category" required>
+            </div>
+
+            <!-- Subcategory Field -->
+            <div class="form-group">
+                <label for="subcategory">Subcategory</label>
+                <input type="text" id="subcategory" name="subcategory" placeholder="Enter expense subcategory">
+            </div>
+
+            <!-- Amount Field -->
+            <div class="form-group">
+                <label for="amount">Amount (Rs.)</label>
+                <input type="number" id="amount" name="amount" placeholder="Enter amount" required>
+            </div>
+
+             <!-- Comment -->
+             <div class="form-group">
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment" placeholder="Add any comments or notes"></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-buttons">
+                <button type="submit">Add</button>
+                <button type="button" class="cancel" onclick="cancelForm()">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("expenseForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent page reload
+
+            // Get input values
+            let date = document.getElementById("date").value;
+            let category = document.getElementById("category").value;
+            let subcategory = document.getElementById("subcategory").value;
+            let amount = document.getElementById("amount").value;
+
+            if (!date || !category || !amount) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            // Store data in localStorage for use on the main page
+            let expenseData = JSON.parse(localStorage.getItem("expenseRecords")) || [];
+            expenseData.push({ date, category, subcategory, amount });
+            localStorage.setItem("expenseRecords", JSON.stringify(expenseData));
+
+            // Redirect to the main income page
+            window.location.href = "/expenses";
+        });
+    
+            function cancelForm() {
+                window.location.href = "{% url 'modules:expenses' %}"; // Redirect to the investment page
+            }
+     
+     
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMI Calculator</title>
+    <style>
+    /* Root Colors */
+    :root {
+        --dark-navy: #0d1b2a;
+        --deep-navy: #1b263b;
+        --medium-navy: #415a77;
+        --blue-gray: #778da9;
+        --light-gray: #e0e1dd;
+        --soft-green: #cad2c5;
+        --medium-green: #84a98c;
+        --sage-green: #52796f;
+        --dark-green-gray: #354f52;
+        --deep-green: #2f3e46;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--light-gray);
+        color: var(--deep-green);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    
+    .form-container {
+        background-color: var(--soft-green);
+        padding: 25px 35px;
+        border-radius: 12px;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        width: 450px;
+    }
+    
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: var(--dark-navy);
+    }
+    
+    .form-group {
+        margin-bottom: 18px;
+    }
+    
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: var(--deep-green);
+    }
+    
+    .form-group input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid var(--medium-green);
+        border-radius: 5px;
+        background-color: var(--light-gray);
+        color: var(--deep-green);
+        font-size: 16px;
+    }
+    
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+    
+    .form-buttons button {
+        background-color: var(--medium-green);
+        color: var(--light-gray);
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+    
+    .form-buttons button:hover {
+        background-color: var(--sage-green);
+        transform: scale(1.05);
+    }
+    
+    .form-buttons button.cancel {
+        background-color: var(--deep-green);
+    }
+    
+    .form-buttons button.cancel:hover {
+        background-color: var(--dark-green-gray);
+    }
+    
+    .result {
+        background-color: var(--medium-green);
+        color: var(--deep-navy);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        display: none;
+    }
+    
+    .result h3 {
+        color: var(--deep-navy);
+        margin-bottom: 10px;
+    }
+    
+    .result p {
+        color: var(--deep-navy);
+        margin: 5px 0;
+    }
+    
+    .back-arrow {
+        position: absolute;
+        top: 5px;
+        left: 20px;
+        font-size: 45px;
+        color: var(--deep-green);
+        text-decoration: none;
+        transition: color 0.3s, transform 0.2s;
+    }
+    
+    .back-arrow:hover {
+        color: var(--dark-green-gray);
+        transform: translateX(-5px);
+    }
+</style>    
+</head>
+<body>
+    <!-- Back Arrow for Navigation -->
+    <a href="/calculator" class="back-arrow">&#8592;</a>
+    
+    <div class="form-container">
+        <h2>EMI Calculator</h2>
+        <div class="form-group">
+            <label for="principal">Principal Amount (₹)</label>
+            <input type="number" id="principal" placeholder="Enter Principal Amount" required>
+        </div>
+        <div class="form-group">
+            <label for="rate">Interest Rate (%)</label>
+            <input type="number" id="rate" placeholder="Annual Interest Rate" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label for="tenure">Tenure (Months)</label>
+            <input type="number" id="tenure" placeholder="Loan Tenure in Months" required>
+        </div>
+        <div class="form-buttons">
+            <button onclick="calculateEMI()">Calculate</button>
+            <button class="cancel" onclick="resetForm()">Reset</button>
+        </div>
+        <div class="result" id="result">
+            <h3>EMI Details</h3>
+            <p>Monthly EMI: ₹ <span id="emi"></span></p>
+            <p>Total Interest: ₹ <span id="totalInterest"></span></p>
+            <p>Total Amount Payable: ₹ <span id="totalAmount"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function calculateEMI() {
+            const principal = document.getElementById('principal').value;
+            const rate = document.getElementById('rate').value;
+            const tenure = document.getElementById('tenure').value;
+            
+            if (principal && rate && tenure) {
+                const monthlyRate = (rate / 100) / 12;
+                const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, tenure)) / (Math.pow(1 + monthlyRate, tenure) - 1);
+                const totalAmount = emi * tenure;
+                const totalInterest = totalAmount - principal;
+
+                document.getElementById('emi').innerText = emi.toFixed(2);
+                document.getElementById('totalInterest').innerText = totalInterest.toFixed(2);
+                document.getElementById('totalAmount').innerText = totalAmount.toFixed(2);
+
+                document.getElementById('result').style.display = 'block';
+            } else {
+                alert('Please fill in all the fields.');
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('principal').value = '';
+            document.getElementById('rate').value = '';
+            document.getElementById('tenure').value = '';
+            document.getElementById('emi').innerText = '';
+            document.getElementById('totalInterest').innerText = '';
+            document.getElementById('totalAmount').innerText = '';
+            document.getElementById('result').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

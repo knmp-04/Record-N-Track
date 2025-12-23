@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Income</title>
+    <style>
+        /* Root Colors */
+        :root {
+            --dark-navy: #0d1b2a;
+            --deep-navy: #1b263b;
+            --medium-navy: #415a77;
+            --blue-gray: #778da9;
+            --light-gray: #e0e1dd;
+            --soft-green: #cad2c5;
+            --medium-green: #84a98c;
+            --sage-green: #52796f;
+            --dark-green-gray: #354f52;
+            --deep-green: #2f3e46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--deep-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150vh;
+        }
+
+        .form-container {
+            background-color: var(--soft-green);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            width: 600px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-navy);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--deep-green);
+        }
+
+        .form-group input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--medium-green);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+       
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .form-buttons button {
+            background-color: var(--medium-green);
+            color: var(--light-gray);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .form-buttons button:hover {
+            background-color: var(--sage-green);
+            transform: scale(1.05);
+        }
+
+        .form-buttons button.cancel {
+            background-color: var(--deep-green);
+        }
+
+        .form-buttons button.cancel:hover {
+            background-color: var(--dark-green-gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Set New Goals</h2>
+       
+        <form action="{% url 'modules:addgoals' %}" method="POST">
+            {% csrf_token %}
+            <!-- Set Date -->
+            <div class="form-group">
+                <label for="set_date">Set Date</label>
+                <input type="date" id="set_date" name="set_date" required>
+            </div>
+
+            <!-- Goal Name -->
+            <div class="form-group">
+                <label for="goal_name">Goal Name</label>
+                <input type="text" id="goal_name" name="goal_name" placeholder="Enter goal name" required>
+            </div>
+
+           <!-- Total Amount Needed -->
+<div class="form-group">
+    <label for="total_amount">Total Amount Needed (Rs.)</label>
+    <input type="number" id="total_amount" name="total_amount_needed" placeholder="Enter total amount needed" step="0.01" min="0" required oninput="calculateRemainingBalance()">
+</div>
+
+<!-- Current Saving -->
+<div class="form-group">
+    <label for="current_savings">Current Saving (Rs.)</label>
+    <input type="number" id="current_savings" name="current_savings" placeholder="Enter current saving" step="0.01" min="0" required oninput="calculateRemainingBalance()">
+</div>
+
+<!-- Remaining Balance -->
+<div class="form-group">
+    <label for="remaining_balance">Remaining Balance (Rs.)</label>
+    <input type="number" id="remaining_balance" name="remaining_balance" placeholder="Remaining balance" readonly>
+</div>
+
+
+            <!-- Target Date -->
+            <div class="form-group">
+                <label for="target_date">Target Date</label>
+                <input type="date" id="target_date" name="target_date" required>
+            </div>
+
+            <!-- Priority -->
+            <div class="form-group">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <!-- Comment -->
+            <div class="form-group">
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment" placeholder="Add any comments or notes"></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-buttons">
+                <button type="submit">Add Goal</button>
+                <button type="button" class="cancel" onclick="cancelForm()">Cancel</button>
+            </div>
+        </form>
+    </div>
+ 
+    <script>
+        // Auto-calculate Remaining Balance
+        function calculateRemainingBalance() {
+            let totalAmount = parseFloat(document.getElementById("total_amount").value) || 0;
+            let currentSavings = parseFloat(document.getElementById("current_savings").value) || 0;
+            let remainingBalance = totalAmount - currentSavings;
+            
+            if (remainingBalance < 0) {
+                remainingBalance = 0;
+            }
+        
+            document.getElementById("remaining_balance").value = remainingBalance.toFixed(2); 
+        }
+        
+        if (totalAmount < currentSavings) {
+            alert("Current Savings cannot exceed Total Amount Needed!");
+        }
+                
+        function cancelForm() {
+            window.location.href = "{% url 'modules:goals' %}";
+        }
+    </script>
+</body>
+</html>

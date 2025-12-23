@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter Expenses</title>
+    <style>
+        /* Root Colors */
+        :root {
+            --dark-navy: #0d1b2a;
+            --deep-navy: #1b263b;
+            --medium-navy: #415a77;
+            --blue-gray: #778da9;
+            --light-gray: #e0e1dd;
+            --soft-green: #cad2c5;
+            --medium-green: #84a98c;
+            --sage-green: #52796f;
+            --dark-green-gray: #354f52;
+            --deep-green: #2f3e46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--deep-green);
+            padding: 20px;
+        }
+
+        .filter-container {
+            background-color: var(--soft-green);
+            max-width: 500px;
+            margin: auto;
+            
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid var(--blue-gray);
+            border-radius: 5px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .apply-btn {
+            background-color: var(--medium-green);
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background-color: var(--sage-green);
+        }
+
+        .reset-btn {
+            background-color: var(--deep-green);
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background-color: var(--dark-green-gray);
+        }
+
+        .show-all-btn {
+            background-color: var(--dark-navy);
+            color: white;
+        }
+
+        .show-all-btn:hover {
+            background-color: var(--deep-navy);
+        }
+    </style>
+</head>
+<body>
+    <div class="filter-container">
+    <form method="GET" action="{% url 'modules:expenses' %}">
+        <label for="startDate">Start Date:</label>
+        <input type="date" id="startDate" name="start_date" value="{{ request.GET.start_date }}">
+
+        <label for="endDate">End Date:</label>
+        <input type="date" id="endDate" name="end_date" value="{{ request.GET.end_date }}">
+
+        <label for="category">Category:</label>
+        <select id="category" name="category">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat }}" {% if request.GET.category == cat %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="minAmount">Min Amount (Rs.):</label>
+        <input type="number" id="minAmount" name="min_amount" value="{{ request.GET.min_amount }}" placeholder="0">
+
+        <label for="maxAmount">Max Amount (Rs.):</label>
+        <input type="number" id="maxAmount" name="max_amount" value="{{ request.GET.max_amount }}" placeholder="10000">
+
+        <div class="btn-group">
+            <button type="submit" class="apply-btn">Apply Filters</button>
+           
+    </div>
+    </form>
+    
+</body>
+</html>
